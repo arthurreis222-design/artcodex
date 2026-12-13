@@ -1,7 +1,7 @@
 import './globals.css';
 import Link from 'next/link';
 export const metadata = { title: 'Painel de postagens' };
-const nav = [['/', 'Painel'], ['/contas', 'Contas'], ['/biblioteca', 'Biblioteca'], ['/agendar', 'Agendar'], ['/conexoes', 'Conexões'], ['/stories', 'Link nos Stories']];
+const nav = [['/', 'Painel'], ['/contas', 'Contas'], ['/biblioteca', 'Biblioteca'], ['/agendar', 'Agendar'], ['/conexoes', 'Conexões'], ['/performance', 'Performance'], ['/stories', 'Link nos Stories']];
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR"><body>

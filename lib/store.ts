@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 export type Status = 'viva' | 'aguardando' | 'pausada' | 'banida';
 export type Account = { id: string; user: string; fornecedor: string; leva: string; status: Status; createdAt: number; bannedAt?: number };
 export type LinkCfg = { text: string; x: number; y: number; scale: number };
-export type Post = { id: string; type: 'reel' | 'story'; mediaId: string; mediaName: string; caption: string; accountId: string; at: number; status: 'agendado' | 'publicado' | 'erro'; link?: LinkCfg };
+export type Post = { id: string; type: 'reel' | 'story'; mediaId: string; mediaName: string; caption: string; accountId: string; at: number; status: 'agendado' | 'publicado' | 'erro'; link?: LinkCfg; views?: number; igMediaId?: string; viewsUpdatedAt?: number };
 export type Media = { id: string; name: string; kind: 'video' | 'image'; blob: Blob; added: number };
 
 export function useLocal<T>(key: string, init: T) {

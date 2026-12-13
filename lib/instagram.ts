@@ -21,3 +21,14 @@ export type Connection = {
   expiresAt: number;
   connectedAt: number;
 };
+
+export async function fetchReelViews(igMediaId: string, accessToken: string): Promise<number> {
+  const url = new URL(`${IG_GRAPH}/${igMediaId}/insights`);
+  url.searchParams.set('metric', 'views');
+  url.searchParams.set('access_token', accessToken);
+  const res = await fetch(url.toString());
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.error?.message || 'Falha ao buscar insights');
+  const v = data?.data?.find((d: { name: string }) => d.name === 'views');
+  return v?.total_value ?? v?.values?.[0]?.value ?? 0;
+}
