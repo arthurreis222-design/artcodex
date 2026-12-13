@@ -12,7 +12,7 @@ export default function Agendar() {
   const [start, setStart] = useState(toLocalInput(Date.now() + 10 * 6e4));
   const [gap, setGap] = useState(5); const [jitter, setJitter] = useState(true);
   const [useLink, setUseLink] = useState(false);
-  const [link, setLink] = useState({ text: 'Saiba mais', x: 0.5, y: 0.75, scale: 1 });
+  const [link, setLink] = useState({ text: 'Saiba mais', url: '', x: 0.5, y: 0.75, scale: 1 });
 
   useEffect(() => { mediaAll().then((l) => setMedia(l.map((m) => ({ ...m, url: URL.createObjectURL(m.blob) })))); }, []);
   const vivas = accs.filter((a) => a.status === 'viva');
@@ -51,6 +51,8 @@ export default function Agendar() {
             <label style={{ display: 'flex', gap: 8 }}><input type="checkbox" checked={useLink} onChange={(e) => setUseLink(e.target.checked)} /> Colocar link na imagem</label>
             {useLink && <>
               <input type="text" value={link.text} onChange={(e) => setLink({ ...link, text: e.target.value })} />
+              <label>Endereço (URL)</label>
+              <input type="text" placeholder="https://..." value={link.url} onChange={(e) => setLink({ ...link, url: e.target.value })} />
               <label>Tamanho</label><input type="range" min={0.4} max={3.5} step={0.01} value={link.scale} onChange={(e) => setLink({ ...link, scale: +e.target.value })} />
               <label>Horizontal</label><input type="range" min={0} max={1} step={0.005} value={link.x} onChange={(e) => setLink({ ...link, x: +e.target.value })} />
               <label>Vertical</label><input type="range" min={0} max={1} step={0.005} value={link.y} onChange={(e) => setLink({ ...link, y: +e.target.value })} />
@@ -70,7 +72,7 @@ export default function Agendar() {
       <div className="card" style={{ marginTop: 16 }}><h2 style={{ fontSize: 15 }}>Fila ({posts.length})</h2>
         <table><thead><tr><th>Quando</th><th>Conta</th><th>Tipo</th><th>Material</th><th>Link</th><th>Status</th><th /></tr></thead>
           <tbody>{[...posts].sort((a, b) => a.at - b.at).map((p) => (<tr key={p.id}>
-            <td>{new Date(p.at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td><td>@{user(p.accountId)}</td><td>{p.type}</td><td>{p.mediaName}</td><td>{p.link?.text ?? '-'}</td>
+            <td>{new Date(p.at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</td><td>@{user(p.accountId)}</td><td>{p.type}</td><td>{p.mediaName}</td><td>{p.link ? (<a href={p.link.url || undefined} target="_blank" rel="noreferrer">{p.link.text}</a>) : '-'}</td>
             <td><span className="tag warn">{p.status}</span></td><td><button className="btn" onClick={() => setPosts((l) => l.filter((x) => x.id !== p.id))}>×</button></td></tr>))}</tbody></table>
       </div>
       <div className="note">A publicação automática pela API do Instagram ainda não está ligada: os posts ficam na fila como “agendado”.</div>

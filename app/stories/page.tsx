@@ -2,12 +2,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 type Theme = 'claro' | 'escuro' | 'destaque';
-type Sticker = { text: string; x: number; y: number; scale: number; theme: Theme };
+type Sticker = { text: string; url: string; x: number; y: number; scale: number; theme: Theme };
 type Item = { id: string; name: string; src: string; img: HTMLImageElement; sticker: Sticker };
 
 const W = 1080, H = 1920;
 const SAFE_TOP = 250, SAFE_BOTTOM = 340; // áreas cobertas pela interface do Instagram
-const DEFAULT: Sticker = { text: 'Saiba mais', x: 0.5, y: 0.75, scale: 1, theme: 'claro' };
+const DEFAULT: Sticker = { text: 'Saiba mais', url: '', x: 0.5, y: 0.75, scale: 1, theme: 'claro' };
 const THEMES: Record<Theme, { bg: string; fg: string }> = {
   claro: { bg: '#ffffff', fg: '#111111' },
   escuro: { bg: '#161616', fg: '#ffffff' },
@@ -174,6 +174,9 @@ export default function Page() {
           {cur ? (<>
             <label>Texto do link</label>
             <input type="text" value={cur.sticker.text} maxLength={30} onChange={(e) => patch(cur.id, { text: e.target.value })} />
+            <label>Endereço (URL)</label>
+            <input type="text" placeholder="https://..." value={cur.sticker.url} onChange={(e) => patch(cur.id, { url: e.target.value })} />
+            <p className="hint">Guardado para referência: cole no link da bio ou em outro lugar, já que o botão na imagem não é clicável.</p>
             <label>Cor</label>
             <div className="row">
               {(['claro', 'escuro', 'destaque'] as Theme[]).map((t) => (
